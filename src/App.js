@@ -1,45 +1,28 @@
 import React from "react";
 import { useState, useEffect } from "react";
-
 function App() {
   const [data, setData] = useState([]);
 
-  async function fetchphotos() {
-    const response = await fetch("https://jsonplaceholder.typicode.com/photos");
-    const result = await response.json();
-    console.log(result);
-    setData(result);
+  async function fetchcomment() {
+    const msg = await fetch("https://jsonplaceholder.typicode.com/comments");
+    const response = await msg.json();
+    console.log(response);
+    setData(response);
   }
   useEffect(() => {
-    fetchphotos();
+    fetchcomment();
   }, []);
+
   return (
     <>
-      <h3>Hello Everyone..!</h3>
       {data?.map((user, index) => {
         return (
           <>
-            <div>
-              <label>AlbumId: </label>
-              {user.albumId}
-            </div>
-            <div>
-              <label>Id:</label>
-              {user.id}
-            </div>
-            <div>
-              <label>ThumbnailUrl:</label>
-              {user.thumbnailUrl}
-              <img src={user.thumbnailUrl} alt="thumbnailimg" />
-            </div>
-            <div>
-              <label>Title:</label>
-              {user.title}
-            </div>
-            <div>
-              <label>Url:</label>
-              {user.url}
-            </div>
+            <div> {user.postId} </div>
+            <div>{user.id}</div>
+            <div>{user.name}</div>
+            <div>{user.email}</div>
+            <div>{user.body}</div>
             <br />
           </>
         );
@@ -47,5 +30,4 @@ function App() {
     </>
   );
 }
-
 export default App;

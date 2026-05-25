@@ -1,33 +1,62 @@
 import React from "react";
 import { useState, useEffect } from "react";
 function App() {
-  const [data, setData] = useState([]);
-
-  async function fetchcomment() {
-    const msg = await fetch("https://jsonplaceholder.typicode.com/comments");
-    const response = await msg.json();
-    console.log(response);
-    setData(response);
+  const [input, setInput] = useState([]);
+  async function albumsApi() {
+    const title = await fetch("https://jsonplaceholder.typicode.com/albums");
+    const result = await title.json();
+    console.log(result);
+    setInput(result);
   }
   useEffect(() => {
-    fetchcomment();
+    albumsApi();
   }, []);
 
   return (
     <>
-      {data?.map((user, index) => {
+      {input?.map((user, index) => {
         return (
           <>
-            <div> {user.postId} </div>
+            <div>{user.userId}</div>
             <div>{user.id}</div>
-            <div>{user.name}</div>
-            <div>{user.email}</div>
-            <div>{user.body}</div>
-            <br />
+            <div>{user.title}</div>
           </>
         );
       })}
     </>
   );
 }
+
 export default App;
+
+// import React from "react";
+// import { useState, useEffect } from "react";
+// function App() {
+//   const [data, setData] = useState([]);
+
+//   async function fetchalbums() {
+//     const title = await fetch("https://jsonplaceholder.typicode.com/albums");
+//     const result = await title.json();
+//     console.log(result);
+//     setData(result);
+//   }
+//   useEffect(() => {
+//     fetchalbums();
+//   }, []);
+
+//   return (
+//     <>
+//       {data?.map((user, index) => {
+//         return (
+//           <>
+//             <div>{user.userId}</div>
+//             <div>{user.id}</div>
+//             <div>{user.title}</div>
+//             <br />
+//           </>
+//         );
+//       })}
+//     </>
+//   );
+// }
+// export default App;

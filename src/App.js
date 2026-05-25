@@ -1,62 +1,46 @@
 import React from "react";
 import { useState, useEffect } from "react";
 function App() {
-  const [input, setInput] = useState([]);
-  async function albumsApi() {
-    const title = await fetch("https://jsonplaceholder.typicode.com/albums");
-    const result = await title.json();
-    console.log(result);
-    setInput(result);
+  const [photo, setPhoto] = useState([]);
+  async function picture() {
+    const pics = await fetch("https://jsonplaceholder.typicode.com/photos");
+    const images = await pics.json();
+    console.log(images);
+    setPhoto(images);
   }
   useEffect(() => {
-    albumsApi();
+    picture();
   }, []);
-
   return (
     <>
-      {input?.map((user, index) => {
+      {photo?.map((user, index) => {
         return (
           <>
-            <div>{user.userId}</div>
-            <div>{user.id}</div>
-            <div>{user.title}</div>
+            {/* <img src="https://picsum.photos/200/300" alt="API image" /> */}
+            <div>
+              <label> Album ID : </label>
+              {user.albumId}
+            </div>
+            <div>
+              <label> ID : </label>
+              {user.id}
+            </div>
+            <div>
+              <label> Title : </label>
+              {user.title}
+            </div>
+            <div>
+              <label> URL : </label>
+              <img src="https://picsum.photos/200/300" alt="API image" />
+            </div>
+            <div>
+              <label> Thumbnail : </label>
+              {user.thumbnail}
+            </div>
           </>
         );
       })}
     </>
   );
 }
-
 export default App;
-
-// import React from "react";
-// import { useState, useEffect } from "react";
-// function App() {
-//   const [data, setData] = useState([]);
-
-//   async function fetchalbums() {
-//     const title = await fetch("https://jsonplaceholder.typicode.com/albums");
-//     const result = await title.json();
-//     console.log(result);
-//     setData(result);
-//   }
-//   useEffect(() => {
-//     fetchalbums();
-//   }, []);
-
-//   return (
-//     <>
-//       {data?.map((user, index) => {
-//         return (
-//           <>
-//             <div>{user.userId}</div>
-//             <div>{user.id}</div>
-//             <div>{user.title}</div>
-//             <br />
-//           </>
-//         );
-//       })}
-//     </>
-//   );
-// }
-// export default App;

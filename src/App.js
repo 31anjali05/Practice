@@ -1,79 +1,86 @@
 import React from "react";
-import { useEffect, useState } from "react";
-function App() {
-  const [nested, setNested] = useState([]);
-  async function userData() {
-    const series = await fetch("https://jsonplaceholder.typicode.com/users");
-    const nestedData = await series.json();
-    console.log(nestedData);
-    setNested(nestedData);
-  }
-  useEffect(() => {
-    userData();
-  }, []);
+import { useState } from "react";
+function Form() {
+  const [userId, setUserId] = useState();
+  const [id, setId] = useState();
+  const [title, setTitle] = useState();
+  const [body, setBody] = useState();
+  const [isShow, setIsShow] = useState(false);
 
+  const handleData = async () => {
+    setIsShow(true);
+    let url = "https://jsonplaceholder.typicode.com/posts";
+    const response = await fetch(url, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        id: id,
+        title: title,
+        body: body,
+        userId: userId,
+      }),
+    });
+    const result = await response.json();
+    console.log(result);
+  };
   return (
     <>
-      {nested?.map((user, index) => {
-        return (
-          <div key={index}>
-            <div>
-              <b>ID</b>
-              {user.id}
-            </div>
-            <div>
-              <b>Name:</b>
-              {user.name}
-            </div>
-            <div>
-              <b>UserName:</b>
-              {user.username}
-            </div>
-            <div>
-              <b>Email:</b>
-              {user.email}
-            </div>
-            <div>
-              <b>address:</b>
-              {user.address.suite}
-            </div>
-            &nbsp;
-            <span>,{user.address.street}</span>&nbsp;
-            <span>,{user.address.city}</span>&nbsp;
-            <span>{user.address.zipcode}</span>
-            <div>
-              <span>
-                <b>latitude:</b>
-                {user.address.geo.lat}
-              </span>
-              &nbsp;
-              <span>
-                <b>longitude:</b>
-                {user.address.geo.lng}
-              </span>
-            </div>
-            <div>
-              <b>PhoneNo.:</b>
-              {user.phone}
-            </div>
-            <div>
-              <b>Website:</b>
-              {user.website}
-            </div>
-            <div>
-              <span>
-                <b>Company Details:</b>
-                {user.company.name}
-              </span>
-              &nbsp;
-              <span>,{user.company.catchPhrase}</span>&nbsp;
-              <span>,{user.company.bs}</span>
-            </div>
-            <hr />
-          </div>
-        );
-      })}
+      <input
+        placeholder="UserId"
+        type="text"
+        onChange={(event) => {
+          setUserId(event.target.value);
+        }}
+      />
+      <br></br>
+      <input
+        placeholder="ID"
+        type="text"
+        onChange={(event) => {
+          setId(event.target.value);
+        }}
+      />
+      <br></br>
+      <input
+        placeholder="Contact"
+        type="text"
+        onChange={(event) => {
+          setTitle(event.target.value);
+        }}
+      />
+      <br></br>
+      <input
+        placeholder="Body"
+        type="text"
+        onChange={(event) => {
+          setBody(event.target.value);
+        }}
+      />
+      <br></br>
+      <button
+        onClick={() => {
+          handleData();
+        }}
+      >
+        Submit
+      </button>
+      {isShow ? (
+        <>
+          <label>userId:</label>
+          <div>{userId}</div>
+          <label>Id:</label>
+          <div>{id}</div>
+          <label>Title:</label>
+          <div>{title}</div>
+          <label>Body:</label>
+          <div>{body}</div>
+        </>
+      ) : (
+        <></>
+      )}
     </>
   );
 }
-export default App;
+export default Form;
